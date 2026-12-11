@@ -6,6 +6,9 @@ on:
     - cron: '0 8 * * 1,4'
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   ping:
     runs-on: ubuntu-latest
@@ -23,3 +26,12 @@ jobs:
             echo "Error inesperado con código $STATUS"
             exit 1
           fi
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Keep workflow active
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit --allow-empty -m "chore: keep workflow active"
+          git push
